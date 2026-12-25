@@ -1,0 +1,3 @@
+﻿@import "tailwindcss";
+@theme{--font-sans:'DM Sans',sans-serif;--font-serif:'Playfair Display',serif;--color-ziva:#344333;--color-ziva-cream:#f5f1e8;--color-ziva-ink:#293323;--color-ziva-clay:#ae7054}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#ece8df}body{margin:0;min-width:320px;font-family:var(--font-sans);-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}

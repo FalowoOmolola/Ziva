@@ -1,0 +1,41 @@
+﻿rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.token.get('admin', false) == true ||
+        (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin'
+        )
+      );
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /appointments/{appointmentId} {
+      allow create: if request.resource.data.keys().hasAll([
+          'customerName', 'email', 'phone', 'petName', 'petType',
+          'service', 'preferredDate', 'notes', 'status', 'userId', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'customerName', 'email', 'phone', 'petName', 'petType',
+          'service', 'preferredDate', 'notes', 'status', 'userId', 'createdAt'
+        ])
+        && request.resource.data.get('status', '') == 'pending';
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /admins/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow write: if signedIn() && request.auth.token.get('admin', false) == true;
+    }
+  }
+}

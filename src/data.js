@@ -1,0 +1,9 @@
+﻿export const products = [
+  { id:'wild-origins', name:'Wild Origins', detail:'High Protein Dry Food', price:48, image:'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=900&q=90', tag:'BEST SELLER', description:'A nourishing everyday recipe made with quality ingredients to keep your favorite companion feeling their best.' },
+  { id:'cat-tree', name:'Ziva Home', detail:'Luxury Cat Tree', price:129, image:'https://images.unsplash.com/photo-1545249390-6b9a8f6cae0d?auto=format&fit=crop&w=900&q=90', tag:'MADE TO PLAY', description:'A cozy climbing and lounging spot designed for curious cats and calm afternoons.' },
+  { id:'botanical-shampoo', name:'Roots & Co.', detail:'Botanical Shampoo', price:22, image:'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=90', tag:'GENTLE CARE', description:'A gentle botanical wash for a fresh, soft coat and a calmer bath time.' },
+  { id:'cloud-bed', name:'Ziva Home', detail:'Cloud Plush Bed', price:89, image:'https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=900&q=90', tag:'CUSTOMER FAVE', description:'A soft, supportive retreat made for long naps and sweet dreams.' },
+]
+export function readCart() { try { const cart=JSON.parse(localStorage.getItem('ziva-cart')||'[]');return Array.isArray(cart)?cart.filter(item=>item&&typeof item.id==='string'&&Number.isFinite(item.price)&&Number.isFinite(item.quantity)&&item.quantity>0):[] } catch { return [] } }
+export function saveCart(cart) { try { localStorage.setItem('ziva-cart',JSON.stringify(cart));window.dispatchEvent(new Event('ziva-cart-change')) } catch { /* Keep the current page usable if storage is unavailable. */ } }
+export function addToCart(product, quantity=1) { const cart=readCart();const existing=cart.find(item=>item.id===product.id);if(existing)existing.quantity+=quantity;else cart.push({...product,quantity});saveCart(cart) }
